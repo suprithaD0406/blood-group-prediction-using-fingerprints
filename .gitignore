@@ -1,0 +1,35 @@
+# Dataset and generated results
+/dataset/
+/results/
+
+# Virtual environments
+.venv/
+venv/
+bloodgroup-env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.pkl
+
+# Generated images
+*.bmp
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# IDE files
+.vscode/
+.idea/

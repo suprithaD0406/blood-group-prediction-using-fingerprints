@@ -1,0 +1,80 @@
+﻿{
+  "framework": "pytorch",
+  "minimum_torch_version": "2.11.0",
+  "minimum_torchvision_version": "0.26.0",
+  "dataset_dir": "dataset",
+  "output_dir": "results/deep_learning",
+  "expected_original_images": 5991,
+  "class_names": [
+    "A+",
+    "A-",
+    "AB+",
+    "AB-",
+    "B+",
+    "B-",
+    "O+",
+    "O-"
+  ],
+  "image_extensions": [
+    ".bmp",
+    ".jpg",
+    ".jpeg",
+    ".png",
+    ".tif",
+    ".tiff",
+    ".webp"
+  ],
+  "random_seed": 42,
+  "image_size": 224,
+  "batch_size": 4,
+  "num_workers": 2,
+  "prefetch_factor": 2,
+  "pin_memory": true,
+  "mixed_precision": true,
+  "split": {
+    "train": 0.70,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "augmentation": {
+    "rotation_factor": 0.022,
+    "translation_factor": 0.025,
+    "zoom_factor": 0.05
+  },
+  "head": {
+    "dropout": 0.35
+  },
+  "training": {
+    "frozen_epochs": 20,
+    "fine_tune_epochs": 10,
+    "frozen_learning_rate": 0.001,
+    "fine_tune_learning_rate": 0.00001,
+    "early_stopping_patience": 4,
+    "early_stopping_min_delta": 0.001
+  },
+  "models": {
+    "EfficientNetB0": {
+      "local_imagenet_weights": "weights/efficientnet_b0_rwightman-7f5810bc.pth",
+      "fine_tune_last_blocks": 2
+    },
+    "ResNet50": {
+      "local_imagenet_weights": "weights/resnet50-11ad3fa6.pth",
+      "fine_tune_stages": [
+        "layer4"
+      ]
+    }
+  },
+  "quarantine_known_near_duplicate_candidates": [
+    {
+      "relative_paths": [
+        "A-/cluster_1_699.BMP",
+        "O+/cluster_6_1062.BMP"
+      ],
+      "reason": "Cross-folder image-level near-duplicate candidate from perceptual-hash and geometric-match review; not an identity claim."
+    }
+  ],
+  "subject_ids_available": false,
+  "subject_independent_split_guaranteed": false,
+  "labels_medically_verified": false
+}
+
